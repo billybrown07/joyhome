@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Upload - Joy Home</title>
+  <link rel="stylesheet" href="upload.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Login Form -->
+    <div id="loginSection">
+      <h2>Admin Login</h2>
+      <form id="loginForm">
+        <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+        <button type="submit">Login</button>
+      </form>
+      <p id="loginError" class="error"></p>
+    </div>
+
+    <!-- Upload Form (hidden until login) -->
+    <div id="uploadSection" style="display: none;">
+      <h2>Upload Product</h2>
+      <form id="uploadForm">
+        <input type="text" id="productName" placeholder="Product Name" required>
+        <input type="number" id="productPrice" placeholder="Product Price" required>
+        <input type="file" id="productImage" accept="image/*" required>
+        <button type="submit">Save Product</button>
+      </form>
+      <p id="uploadMessage" class="success"></p>
+    </div>
+  </div>
+
+  <script src="upload.js"></script>
+</body>
+</html>

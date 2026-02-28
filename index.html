@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Joy Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preload" as="image" href="images/placeholder.jpg">
+</head>
+<body>
+  <!-- Header -->
+<header class="jh-header">
+  <div class="jh-header__inner">
+    <div class="jh-brand">Joy Home</div>
+
+    <!-- Upload Button -->
+    <a href="upload.html" id="uploadBtn" class="icon-btn" aria-label="Upload product">
+      📤
+    </a>
+
+    <!-- Cart Button -->
+    <button id="cartBtn" class="icon-btn" aria-label="Open cart">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM2 3h2l2.68 12.39A2 2 0 0 0 8.62 17h8.76a2 2 0 0 0 1.94-1.61L22 6H6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span id="cartCount" class="badge">0</span>
+    </button>
+  </div>
+
+  <!-- Search + Categories -->
+  <section class="controls">
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="Search products…" autocomplete="off" />
+      <div id="searchSuggest" class="search__suggest hidden"></div>
+    </div>
+  </section>
+</header>
+
+
+  <main class="jh-main">
+    <!-- Hero Slider -->
+    <section class="hero">
+      <div class="hero__track" id="heroTrack"></div>
+      <button class="hero__ctrl hero__ctrl--prev" id="heroPrev" aria-label="Previous slide">‹</button>
+      <button class="hero__ctrl hero__ctrl--next" id="heroNext" aria-label="Next slide">›</button>
+      <div class="hero__dots" id="heroDots"></div>
+    </section>
+
+    
+    <section>
+      <div class="cats" id="catRow">
+        <button class="chip chip--active" data-cat="All">All</button>
+        <button class="chip" data-cat="Decor">Decor</button>
+        <button class="chip" data-cat="gents">Gents</button>
+        <button class="chip" data-cat="ladies">Ladies</button>
+        <button class="chip" data-cat="Digital">Digital</button>
+        <button class="chip" data-cat="Gifts">Gifts</button>
+        <button class="chip" data-cat="New">New</button>
+      </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section class="grid-wrap">
+      <div id="productList" class="grid"></div>
+      <button id="loadMore" class="btn btn--ghost hidden">Load more</button>
+    </section>
+  </main>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="modal" aria-hidden="true">
+    <div class="modal__dialog">
+      <button id="closeProductModal" class="modal__close" aria-label="Close">×</button>
+      <div class="modal__media">
+        <img id="modalImage" src="" alt="" />
+      </div>
+      <div class="modal__body">
+        <h3 id="modalTitle" class="modal__title"></h3>
+        <div id="modalType" class="modal__meta"></div>
+        <p id="modalDesc" class="modal__desc"></p>
+        <div class="modal__price" id="modalPrice"></div>
+        <button id="modalAddBtn" class="btn btn--primary">Add to Cart</button>
+
+        <h4 class="modal__subheading">Similar products</h4>
+        <div id="similarProducts" class="grid grid--mini"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer__panel">
+      <div class="drawer__head">
+        <h3>Cart</h3>
+        <button id="closeCart" class="icon-btn" aria-label="Close cart">×</button>
+      </div>
+      <div id="summaryItems" class="drawer__items"></div>
+      <div class="drawer__foot">
+        <div class="drawer__row">
+          <span>Subtotal</span>
+          <strong id="summaryTotal">GHS 0.00</strong>
+        </div>
+        <button id="checkoutBtn" class="btn btn--primary">Shop Now (WhatsApp + Email)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Details Modal -->
+  <div id="customerModal" class="modal" aria-hidden="true">
+    <div class="modal__dialog modal__dialog--narrow">
+      <button id="cancelCustomer" class="modal__close" aria-label="Close">×</button>
+      <h3 class="modal__title">Your details</h3>
+      <form id="customerForm" class="form">
+        <input name="name" type="text" placeholder="Full name" required />
+        <input name="phone" type="tel" placeholder="Phone number" required />
+        <input name="email" type="email" placeholder="Email address" required />
+        <input name="address" type="text" placeholder="Delivery address" required />
+        <select name="payment" required>
+          <option value="" disabled selected>Payment method</option>
+          <option value="Mobile Money">Mobile Money</option>
+          <option value="Cash on Delivery">Cash on Delivery</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+        <button type="submit" class="btn btn--primary">Send Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live sale popup -->
+  <div id="salePopup" class="sale-popup" aria-hidden="true">
+    <img id="saleThumb" src="" alt="product" />
+    <div class="sale__text">
+      <div id="saleName" class="sale__name">Someone</div>
+      <div id="saleMsg" class="sale__msg">just bought something</div>
+    </div>
+  </div>
+
+  <script src="product.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
